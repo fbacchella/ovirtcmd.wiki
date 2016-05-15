@@ -55,4 +55,33 @@ with `./ovcmd eval -v invar 1 -e sample.yaml output.py` will output:
     e: 1 <type 'str'>
     invar: 1 <type 'str'>
 
-  
+ # Using parse_size
+
+This function is used for parsing string like `4G`, or `16K`. It uses binary prefises, known values are:
+
+    T: 1099511627776 (tera)
+    G: 1073741824 (giga)
+    M: 1048576 (mega)
+    K: 1024 (kilo)
+    k: 1024 (kilo)
+
+If given an int value instead of a string, it will return it without modifications.
+
+# Ovcmd context.
+
+The variable `context` contains an ovcmd context. The API object can be accessed as context.api. It's already connected, and will be release automatically at the end of the execution, so the user don't need to manage it.
+
+Every noun from the command line is mapped as an accessor. If used as `context.accessor()`, it returns a anonymous accessor, that can be used for `list` or `create` verbs. With `context.accessor(name="somename")` or `context.accessor(id="976ad5fa-0443-49a7-80f6-68902da4fd9f")`, it return the found object that can be manipulated with binded verbs like `delete` or `export`. It's not the oVirt's object , but an ovcmd one. The oVirt's object can be accessed as the `broker` property.
+
+So the following script:
+
+    mac_pool = context.macpool(name="Default")
+    print mac_pool
+    print mac_pool.broker
+
+will output:
+
+    <ovlib.context.ObjectExecutor object at 0x1ec8e90>
+    <ovirtsdk.infrastructure.brokers.MacPool object at 0x1ec8f10>
+
+
