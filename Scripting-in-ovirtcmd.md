@@ -69,19 +69,22 @@ If given an int value instead of a string, it will return it without modificatio
 
 # Ovcmd context.
 
-The variable `context` contains an ovcmd context. The API object can be accessed as context.api. It's already connected, and will be release automatically at the end of the execution, so the user don't need to manage it.
+The variable `context` contains an oVirtCmd context. The API object can be accessed as context.api. It's already connected, and will be release automatically at the end of the execution, so the user don't need to manage it.
 
-Every noun from the command line is mapped as an accessor. If used as `context.accessor()`, it returns a anonymous accessor, that can be used for `list` or `create` verbs. With `context.accessor(name="somename")` or `context.accessor(id="976ad5fa-0443-49a7-80f6-68902da4fd9f")`, it return the found object that can be manipulated with binded verbs like `delete` or `export`. It's not the oVirt's object , but an ovcmd one. The oVirt's object can be accessed as the `broker` property.
+Every noun from the command line is mapped as an accessor. The name of the accessor is the service enumerator, usually called nouns_service, with the '_service' removed. It returns a anonymous accessor, that can be used for `list` or `create` verbs. With `context.accessor.get(name="somename")` or `context.accessor.get(id="976ad5fa-0443-49a7-80f6-68902da4fd9f")`, it return the found object that can be manipulated with binded verbs like `delete` or `export`. It's not the oVirt's object , but an oVirtCmd one. The oVirt's object can be accessed as the `type` property. And the service as as the `service` property.
 
 So the following script:
 
-    mac_pool = context.macpool(name="Default")
+    print context.macpools
+    mac_pool = context.macpools.get(name="Default")
     print mac_pool
-    print mac_pool.broker
+    print mac_pool.type
+    print mac_pool.service
 
 will output:
 
-    <ovlib.context.ObjectExecutor object at 0x1ec8e90>
-    <ovirtsdk.infrastructure.brokers.MacPool object at 0x1ec8f10>
-
+    MacPoolsWrapper</macpools>
+    MacPoolWrapper</ovirt-engine/api/macpools/0000000d-000d-000d-000d-000000000263>
+    <ovirtsdk4.types.MacPool object at 0x33b4a90>
+    MacPoolService:/macpools/0000000d-000d-000d-000d-000000000263
 
