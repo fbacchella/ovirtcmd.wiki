@@ -16,7 +16,7 @@ The template used is:
 
 ## Single node cluster
 
-I have a set of old ProLiant DL185 G5. I configured them to be single-node cluster. I create two disks on them, one will be system, the second on will be directly used by oVirt, without a file system on it. Three VLAN are added to the server.
+I have a bunch of old ProLiant DL185 G5. I configured them to be single-node cluster. I create two disks on them, one will be system, the second on will be directly used by oVirt, without a file system on it. Three VLAN are added to the server.
 It used with:
 
     ovcmd eval -v host_name $hostname samples/single_node_cluster.py
