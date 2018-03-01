@@ -1,4 +1,4 @@
-# Some samples uses case of ovcmd:
+# Some examples uses case of ovcmd:
 
 ## Auto installation
 the verb autoinstall can be used to boot a VM on a custom kernel that will launch an installation, once finished, the original boot setup is put back. I use it to launch centos installation using pxe and kickstart.
